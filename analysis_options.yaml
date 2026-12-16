@@ -9,10 +9,8 @@
 # packages, and plugins designed to encourage good coding practices.
 analyzer:
   exclude:
-    - build/**
-    - android/**
-    - web/**
-    - windows/**
+    - "**/build/**"
+    - "**/.dart_tool/**"
 include: package:flutter_lints/flutter.yaml
 
 linter:
