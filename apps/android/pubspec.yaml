@@ -13,6 +13,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_riverpod: ^3.3.0
+  material_ui: ^1.14.0
   gyawun_addon_api:
     path: ../../packages/gyawun_addon_api
   gyawun_addon_runtime:

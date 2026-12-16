@@ -1,5 +1,5 @@
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:gyawun_addon_api/gyawun_addon_api.dart';
@@ -19,7 +19,7 @@ class _AddonsPageState extends ConsumerState<AddonsPage> {
   Future<void> _importAddon() async {
     setState(() => _isImporting = true);
     try {
-      final selection = await FilePicker.platform.pickFiles(
+      final selection = await FilePicker.pickFiles(
         type: FileType.custom,
         allowedExtensions: const ['gmx'],
         allowMultiple: false,

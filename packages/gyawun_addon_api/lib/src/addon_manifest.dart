@@ -59,10 +59,14 @@ class AddonManifest {
       throw const FormatException('Manifest id is not a valid add-on id.');
     }
     if (name.length > 80) {
-      throw const FormatException('Manifest name must be 80 characters or less.');
+      throw const FormatException(
+        'Manifest name must be 80 characters or less.',
+      );
     }
     if (!_versionPattern.hasMatch(version)) {
-      throw const FormatException('Manifest version must be semantic versioning.');
+      throw const FormatException(
+        'Manifest version must be semantic versioning.',
+      );
     }
     if (apiVersion is! int || apiVersion != currentApiVersion) {
       throw FormatException('Unsupported add-on API version: $apiVersion');
@@ -95,7 +99,7 @@ class AddonManifest {
       id: id,
       name: name,
       version: version,
-      apiVersion: apiVersion as int,
+      apiVersion: apiVersion,
       capabilities: Set.unmodifiable(capabilities),
       publisher: _optionalString(value, 'publisher'),
       source: _optionalString(value, 'source'),
@@ -115,7 +119,9 @@ class AddonManifest {
   static String _requiredString(Map value, String key) {
     final result = value[key];
     if (result is! String || result.trim().isEmpty) {
-      throw FormatException('Manifest field "$key" must be a non-empty string.');
+      throw FormatException(
+        'Manifest field "$key" must be a non-empty string.',
+      );
     }
     return result;
   }

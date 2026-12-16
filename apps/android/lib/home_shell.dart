@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'screens/addons/addons_page.dart';
 
@@ -39,10 +39,7 @@ class _HomeShellState extends State<HomeShell> {
           setState(() => _selectedIndex = index);
         },
         destinations: const [
-          NavigationDestination(
-            icon: Icon(Icons.search),
-            label: 'Discover',
-          ),
+          NavigationDestination(icon: Icon(Icons.search), label: 'Discover'),
           NavigationDestination(
             icon: Icon(Icons.library_music_outlined),
             label: 'Library',

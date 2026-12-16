@@ -5,10 +5,7 @@ import 'package:archive/archive.dart';
 import 'package:gyawun_addon_api/gyawun_addon_api.dart';
 
 class GmxAddonPackage {
-  const GmxAddonPackage({
-    required this.manifest,
-    required this.entrypoint,
-  });
+  const GmxAddonPackage({required this.manifest, required this.entrypoint});
 
   final AddonManifest manifest;
   final String entrypoint;
@@ -22,15 +19,16 @@ class GmxPackageReader {
   static const _endOfCentralDirectorySignature = 0x06054b50;
   static const _centralDirectoryFileSignature = 0x02014b50;
 
-  GmxAddonPackage read({
-    required String fileName,
-    required Uint8List bytes,
-  }) {
+  GmxAddonPackage read({required String fileName, required Uint8List bytes}) {
     if (!fileName.toLowerCase().endsWith('.gmx')) {
-      throw const FormatException('Add-on package must use the .gmx extension.');
+      throw const FormatException(
+        'Add-on package must use the .gmx extension.',
+      );
     }
     if (bytes.isEmpty || bytes.length > maxPackageBytes) {
-      throw const FormatException('Add-on package size is outside the allowed limit.');
+      throw const FormatException(
+        'Add-on package size is outside the allowed limit.',
+      );
     }
 
     _validateCentralDirectory(bytes);
@@ -49,19 +47,25 @@ class GmxPackageReader {
     }
     if (manifestFile.size > maxManifestBytes ||
         entrypointFile.size > maxEntrypointBytes) {
-      throw const FormatException('Add-on package file exceeds the allowed size.');
+      throw const FormatException(
+        'Add-on package file exceeds the allowed size.',
+      );
     }
 
     final manifestBytes = manifestFile.readBytes();
     final entrypointBytes = entrypointFile.readBytes();
     if (manifestBytes == null || entrypointBytes == null) {
-      throw const FormatException('Add-on package contains an unreadable file.');
+      throw const FormatException(
+        'Add-on package contains an unreadable file.',
+      );
     }
 
     final Object? manifestJson;
     final String entrypoint;
     try {
-      manifestJson = jsonDecode(utf8.decode(manifestBytes, allowMalformed: false));
+      manifestJson = jsonDecode(
+        utf8.decode(manifestBytes, allowMalformed: false),
+      );
       entrypoint = utf8.decode(entrypointBytes, allowMalformed: false);
     } on FormatException catch (error) {
       throw FormatException('Invalid add-on package text: ${error.message}');
@@ -153,8 +157,7 @@ class GmxPackageReader {
         bytes.sublist(nameStart, nameStart + fileNameLength),
         allowMalformed: false,
       );
-      if ((name != 'manifest.json' && name != 'main.js') ||
-          !names.add(name)) {
+      if ((name != 'manifest.json' && name != 'main.js') || !names.add(name)) {
         throw FormatException('Unexpected file in .gmx package: $name');
       }
       if (name == 'manifest.json' && uncompressedSize > maxManifestBytes) {

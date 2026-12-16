@@ -11,10 +11,7 @@ abstract interface class CatalogAddon {
 
   Future<CatalogItem> details(String itemId);
 
-  Future<CatalogPage> playlistItems(
-    String playlistId, {
-    String? continuation,
-  });
+  Future<CatalogPage> playlistItems(String playlistId, {String? continuation});
 }
 
 abstract interface class StreamResolverAddon {

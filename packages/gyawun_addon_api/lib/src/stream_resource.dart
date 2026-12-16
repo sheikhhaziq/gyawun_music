@@ -60,7 +60,9 @@ class StreamResource {
       }
       expiresAt = DateTime.tryParse(expiresAtValue);
       if (expiresAt == null) {
-        throw const FormatException('expiresAt must be a valid ISO-8601 string.');
+        throw const FormatException(
+          'expiresAt must be a valid ISO-8601 string.',
+        );
       }
     }
 
