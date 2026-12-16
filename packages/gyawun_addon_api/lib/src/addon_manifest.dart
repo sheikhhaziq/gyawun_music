@@ -99,7 +99,7 @@ class AddonManifest {
       id: id,
       name: name,
       version: version,
-      apiVersion: apiVersion as int,
+      apiVersion: apiVersion,
       capabilities: Set.unmodifiable(capabilities),
       publisher: _optionalString(value, 'publisher'),
       source: _optionalString(value, 'source'),
