@@ -1,0 +1,27 @@
+name: gyawun_android
+description: Gyawun Music Android app built on the add-on architecture.
+publish_to: none
+version: 0.1.0+1
+
+resolution: workspace
+
+environment:
+  sdk: '>=3.10.0 <4.0.0'
+
+dependencies:
+  file_picker: ^11.0.3
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.3.0
+  gyawun_addon_api:
+    path: ../../packages/gyawun_addon_api
+  gyawun_addon_runtime:
+    path: ../../packages/gyawun_addon_runtime
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  uses-material-design: true

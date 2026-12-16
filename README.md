@@ -94,6 +94,22 @@ We're constantly evolving. Here's what we're working on:
 - [ ] Import/Export Playlists
 - [ ] Enhanced Podcast Features
 
+## 🧱 Architecture
+
+The app is being rebuilt incrementally as a Dart workspace. The existing app
+remains available while the new Android app and shared packages take shape:
+
+- `apps/android` is the new Riverpod + Material 3 Android app.
+- `packages/gyawun_addon_api` defines typed catalog and optional stream-resolver
+  contracts.
+- `packages/gyawun_addon_runtime` validates `.gmx` archives and runs add-on
+  JavaScript with QuickJS.
+
+An add-on archive currently contains `manifest.json` and `main.js`. Importing
+requires an explicit trust confirmation before its code runs. From the
+repository root, run `flutter pub get`, then run `flutter run` from
+`apps/android`. The existing root app remains unchanged.
+
 ## 🤝 Contributing
 
 Gyawun is built by music lovers, for music lovers. We welcome contributions from developers, designers, translators, and enthusiasts of all skill levels.

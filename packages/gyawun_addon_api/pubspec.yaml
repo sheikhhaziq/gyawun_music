@@ -1,0 +1,9 @@
+name: gyawun_addon_api
+description: Typed contracts shared by Gyawun and JavaScript add-ons.
+publish_to: none
+version: 0.1.0
+
+resolution: workspace
+
+environment:
+  sdk: '>=3.10.0 <4.0.0'
