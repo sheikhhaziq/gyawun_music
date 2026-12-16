@@ -1,0 +1,35 @@
+{
+  "name": "@gyawun/addon-sdk",
+  "version": "0.1.0",
+  "description": "TypeScript contracts, testing helpers, and .gmx packaging for Gyawun add-ons.",
+  "type": "module",
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "import": "./dist/src/index.js"
+    },
+    "./vite": {
+      "types": "./dist/src/vite-plugin.d.ts",
+      "import": "./dist/src/vite-plugin.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "npm run build && node --test dist/test/*.test.js"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4"
+  },
+  "peerDependencies": {
+    "vite": "^8.4.4"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}

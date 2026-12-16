@@ -17,3 +17,9 @@ abstract interface class CatalogAddon {
 abstract interface class StreamResolverAddon {
   Future<StreamResource> resolveStream(CatalogItem item);
 }
+
+abstract interface class AddonOperationAddon {
+  List<String> get operations;
+
+  Future<Object?> invokeOperation(String operation, Object? input);
+}

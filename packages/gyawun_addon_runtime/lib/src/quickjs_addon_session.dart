@@ -7,7 +7,8 @@ import 'package:quickjs_engine/quickjs_engine.dart';
 
 import 'gmx_package.dart';
 
-class QuickJsAddonSession implements CatalogAddon, StreamResolverAddon {
+class QuickJsAddonSession
+    implements CatalogAddon, StreamResolverAddon, AddonOperationAddon {
   QuickJsAddonSession._(this.manifest, this._runtime);
 
   static const _requiredMethods = [
@@ -22,6 +23,9 @@ class QuickJsAddonSession implements CatalogAddon, StreamResolverAddon {
 
   @override
   final AddonManifest manifest;
+
+  @override
+  List<String> get operations => manifest.operations;
 
   static Future<QuickJsAddonSession> load(GmxAddonPackage package) async {
     final runtime = getJavascriptRuntime(xhr: false);
@@ -38,6 +42,11 @@ class QuickJsAddonSession implements CatalogAddon, StreamResolverAddon {
       }
 
       final methods = _readMethods(runtime);
+      if (package.manifest.operations.isNotEmpty && methods['invoke'] != true) {
+        throw const FormatException(
+          'Add-on declares operations but does not implement invoke.',
+        );
+      }
       for (final method in _requiredMethods) {
         if (methods[method] != true) {
           throw FormatException(
@@ -66,7 +75,8 @@ class QuickJsAddonSession implements CatalogAddon, StreamResolverAddon {
         browse: typeof globalThis.gyawunAddon?.browse === "function",
         details: typeof globalThis.gyawunAddon?.details === "function",
         playlistItems: typeof globalThis.gyawunAddon?.playlistItems === "function",
-        resolveStream: typeof globalThis.gyawunAddon?.resolveStream === "function"
+        resolveStream: typeof globalThis.gyawunAddon?.resolveStream === "function",
+        invoke: typeof globalThis.gyawunAddon?.invoke === "function"
       })
     ''');
     if (result.isError) {
@@ -128,11 +138,31 @@ class QuickJsAddonSession implements CatalogAddon, StreamResolverAddon {
     );
   }
 
+  @override
+  Future<Object?> invokeOperation(String operation, Object? input) {
+    if (_isDisposed) throw StateError('Add-on session has been disposed.');
+    if (!manifest.operations.contains(operation)) {
+      throw ArgumentError.value(
+        operation,
+        'operation',
+        'is not declared by add-on "${manifest.id}"',
+      );
+    }
+    return _invokeWithArguments('invoke', [operation, input]);
+  }
+
   Future<Object?> _invoke(String method, Map<String, Object?> arguments) async {
+    return _invokeWithArguments(method, [arguments]);
+  }
+
+  Future<Object?> _invokeWithArguments(
+    String method,
+    List<Object?> arguments,
+  ) async {
     if (_isDisposed) throw StateError('Add-on session has been disposed.');
     final code =
         '(async () => JSON.stringify(await globalThis.gyawunAddon'
-        '[${jsonEncode(method)}](${jsonEncode(arguments)})))()';
+        '[${jsonEncode(method)}](...${jsonEncode(arguments)})))()';
     var result = await _runtime.evaluateAsync(
       code,
       sourceUrl: 'gmx://${manifest.id}/$method',

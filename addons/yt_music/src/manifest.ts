@@ -1,0 +1,30 @@
+import type { AddonManifest } from '@gyawun/addon-sdk';
+
+export const addonManifest: AddonManifest = {
+  id: 'yt-music',
+  name: 'YouTube Music',
+  version: '0.1.0',
+  apiVersion: 1,
+  capabilities: ['catalog', 'network'],
+  operations: [
+    'getConfig',
+    'refreshContext',
+    'updateConfig',
+    'getSearchSuggestions',
+    'searchAdvanced',
+    'browsePage',
+    'getMoreItems',
+    'getLibrarySongs',
+    'getLibraryAlbums',
+    'getLibraryArtists',
+    'getLibraryPlaylists',
+    'getLibrarySubscriptions',
+    'importPlaylist',
+    'getHistory',
+    'getNextSongList',
+    'addYoutubeHistory',
+    'addPlayingStats',
+  ],
+  publisher: 'Gyawun',
+  source: 'https://music.youtube.com',
+};

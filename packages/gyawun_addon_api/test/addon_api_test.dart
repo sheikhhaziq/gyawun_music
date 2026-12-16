@@ -41,6 +41,39 @@ void main() {
         throwsFormatException,
       );
     });
+
+    test('preserves declared addon-owned operations', () {
+      final manifest = AddonManifest.fromJson({
+        'id': 'example.catalog',
+        'name': 'Example Catalog',
+        'version': '1.2.3',
+        'apiVersion': 1,
+        'capabilities': ['catalog', 'network'],
+        'operations': ['getLibrarySongs', 'getNextSongList'],
+      });
+
+      expect(manifest.operations, ['getLibrarySongs', 'getNextSongList']);
+      expect(manifest.toJson()['operations'], manifest.operations);
+    });
+
+    test('rejects duplicate or invalid operation names', () {
+      for (final operations in [
+        ['getLibrarySongs', 'getLibrarySongs'],
+        ['contains spaces'],
+      ]) {
+        expect(
+          () => AddonManifest.fromJson({
+            'id': 'example.catalog',
+            'name': 'Example Catalog',
+            'version': '1.2.3',
+            'apiVersion': 1,
+            'capabilities': ['catalog', 'network'],
+            'operations': operations,
+          }),
+          throwsFormatException,
+        );
+      }
+    });
   });
 
   test('rejects stream URLs with embedded credentials', () {
