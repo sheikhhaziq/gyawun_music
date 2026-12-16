@@ -34,9 +34,6 @@ migrate_working_dir/
 **/build/
 **/Gyawun
 **/dist
-node_modules/
-**/node_modules/
-**/.test-build/
 
 # Symbolication related
 app.*.symbols
