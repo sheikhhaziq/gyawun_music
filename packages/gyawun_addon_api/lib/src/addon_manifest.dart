@@ -22,12 +22,14 @@ class AddonManifest {
     required this.version,
     required this.apiVersion,
     required this.capabilities,
+    this.operations = const [],
     this.publisher,
     this.source,
   });
 
   static const currentApiVersion = 1;
   static final _idPattern = RegExp(r'^[a-z0-9][a-z0-9._-]{0,63}$');
+  static final _operationPattern = RegExp(r'^[a-z][A-Za-z0-9._-]{0,63}$');
   static final _versionPattern = RegExp(
     r'^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)'
     r'(-[0-9A-Za-z.-]+)?(\+[0-9A-Za-z.-]+)?$',
@@ -38,6 +40,7 @@ class AddonManifest {
   final String version;
   final int apiVersion;
   final Set<AddonCapability> capabilities;
+  final List<String> operations;
   final String? publisher;
   final String? source;
 
@@ -54,6 +57,7 @@ class AddonManifest {
     final version = _requiredString(value, 'version');
     final apiVersion = value['apiVersion'];
     final capabilitiesValue = value['capabilities'];
+    final operationsValue = value['operations'];
 
     if (!_idPattern.hasMatch(id)) {
       throw const FormatException('Manifest id is not a valid add-on id.');
@@ -73,6 +77,30 @@ class AddonManifest {
     }
     if (capabilitiesValue is! List) {
       throw const FormatException('Manifest capabilities must be a list.');
+    }
+    final List<dynamic> operationValues;
+    if (operationsValue == null) {
+      operationValues = const [];
+    } else if (operationsValue is List) {
+      operationValues = operationsValue;
+    } else {
+      throw const FormatException('Manifest operations must be a list.');
+    }
+
+    final operations = <String>[];
+    final uniqueOperations = <String>{};
+    if (operationValues.length > 128) {
+      throw const FormatException('Manifest declares too many operations.');
+    }
+    for (final operation in operationValues) {
+      if (operation is! String ||
+          !_operationPattern.hasMatch(operation) ||
+          !uniqueOperations.add(operation)) {
+        throw const FormatException(
+          'Manifest operations must contain unique valid names.',
+        );
+      }
+      operations.add(operation);
     }
 
     final capabilities = <AddonCapability>{};
@@ -101,6 +129,7 @@ class AddonManifest {
       version: version,
       apiVersion: apiVersion,
       capabilities: Set.unmodifiable(capabilities),
+      operations: List.unmodifiable(operations),
       publisher: _optionalString(value, 'publisher'),
       source: _optionalString(value, 'source'),
     );
@@ -112,6 +141,7 @@ class AddonManifest {
     'version': version,
     'apiVersion': apiVersion,
     'capabilities': capabilities.map((value) => value.wireName).toList(),
+    if (operations.isNotEmpty) 'operations': operations,
     if (publisher != null) 'publisher': publisher,
     if (source != null) 'source': source,
   };

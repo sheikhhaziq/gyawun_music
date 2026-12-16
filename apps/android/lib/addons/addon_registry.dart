@@ -30,6 +30,8 @@ class AddonRegistry extends Notifier<List<AddonManifest>> {
 
   CatalogAddon? catalogFor(String addonId) => _sessions[addonId];
 
+  AddonOperationAddon? operationAddonFor(String addonId) => _sessions[addonId];
+
   StreamResolverAddon? streamResolverFor(String addonId) {
     final session = _sessions[addonId];
     if (session == null || !session.manifest.supportsStreamResolution) {
