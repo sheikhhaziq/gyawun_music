@@ -31,13 +31,17 @@ class QuickJsAddonSession implements CatalogAddon, StreamResolverAddon {
         sourceUrl: 'gmx://${package.manifest.id}/main.js',
       );
       if (result.isError) {
-        throw FormatException('Add-on script failed to load: ${result.stringResult}');
+        throw FormatException(
+          'Add-on script failed to load: ${result.stringResult}',
+        );
       }
 
       final methods = _readMethods(runtime);
       for (final method in _requiredMethods) {
         if (methods[method] != true) {
-          throw FormatException('Add-on is missing the required "$method" method.');
+          throw FormatException(
+            'Add-on is missing the required "$method" method.',
+          );
         }
       }
       if (package.manifest.supportsStreamResolution &&
@@ -65,11 +69,15 @@ class QuickJsAddonSession implements CatalogAddon, StreamResolverAddon {
       })
     ''');
     if (result.isError) {
-      throw FormatException('Unable to inspect add-on methods: ${result.stringResult}');
+      throw FormatException(
+        'Unable to inspect add-on methods: ${result.stringResult}',
+      );
     }
     final decoded = jsonDecode(result.stringResult);
     if (decoded is! Map<String, Object?>) {
-      throw const FormatException('Add-on method inspection returned invalid data.');
+      throw const FormatException(
+        'Add-on method inspection returned invalid data.',
+      );
     }
     return decoded;
   }
@@ -96,9 +104,7 @@ class QuickJsAddonSession implements CatalogAddon, StreamResolverAddon {
 
   @override
   Future<CatalogItem> details(String itemId) async {
-    return CatalogItem.fromJson(
-      await _invoke('details', {'itemId': itemId}),
-    );
+    return CatalogItem.fromJson(await _invoke('details', {'itemId': itemId}));
   }
 
   @override
@@ -140,7 +146,9 @@ class QuickJsAddonSession implements CatalogAddon, StreamResolverAddon {
       );
     }
     if (result.isError) {
-      throw StateError('Add-on "${manifest.id}" $method failed: ${result.stringResult}');
+      throw StateError(
+        'Add-on "${manifest.id}" $method failed: ${result.stringResult}',
+      );
     }
     try {
       return jsonDecode(result.stringResult);

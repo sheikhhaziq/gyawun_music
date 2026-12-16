@@ -37,10 +37,7 @@ void main() {
 
   test('rejects files that do not use the .gmx extension', () {
     expect(
-      () => GmxPackageReader().read(
-        fileName: 'example.zip',
-        bytes: _archive(),
-      ),
+      () => GmxPackageReader().read(fileName: 'example.zip', bytes: _archive()),
       throwsFormatException,
     );
   });
@@ -52,8 +49,7 @@ Uint8List _archive({bool includeUnexpectedFile = false}) {
   final files = [
     ArchiveFile('manifest.json', manifestBytes.length, manifestBytes),
     ArchiveFile('main.js', entrypointBytes.length, entrypointBytes),
-    if (includeUnexpectedFile)
-      ArchiveFile('folder/extra.js', 1, [0x61]),
+    if (includeUnexpectedFile) ArchiveFile('folder/extra.js', 1, [0x61]),
   ];
   final archive = Archive();
   for (final file in files) {

@@ -35,7 +35,8 @@ class CatalogItem {
 
     final kind = CatalogItemKind.values.firstWhere(
       (itemKind) => itemKind.name == kindValue,
-      orElse: () => throw FormatException('Unknown catalog item kind: $kindValue'),
+      orElse: () =>
+          throw FormatException('Unknown catalog item kind: $kindValue'),
     );
     final thumbnailValue = value['thumbnailUrl'];
     final durationMs = value['durationMs'];
